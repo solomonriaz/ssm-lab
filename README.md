@@ -1,6 +1,10 @@
 # ssm-lab
 
-From-scratch PyTorch implementation and controlled diagnostic benchmark of **State-Space Models vs. Attention**: exact **HiPPO-LegS** online Legendre projection, **ZOH discretization**, **S4D** (diagonal complex LTI via causal FFT convolution), **Selective SSM** (Mamba-style input-dependent $\Delta_t, B_t, C_t$ via differentiable Hillis–Steele parallel associative scan), and a **Causal RoPE Transformer**.
+**Mamba-style models against transformers, built from scratch and tested on sequences longer than they trained on.**
+
+On a recall task at 4 times the training length, the Mamba-style model gets 96.2% right and the transformer 82.2%. S4D, an older state-space model, drops to 12.5%, which is chance.
+
+The repo includes HiPPO-LegS, S4D, a selective state-space model and a transformer with rotary position embeddings.
 
 ![Selective Copying and Induction Heads OOD length extrapolation](assets/diagnostics.png)
 
